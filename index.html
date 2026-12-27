@@ -52,5 +52,19 @@ overview = function() {
 
     bereich.appendChild(box);
 };
+
+function resetKapitel(nummer) {
+    const kapitelNamen = [
+        "Sicherheit", "Wetter und Umgebung", "Wo darf ich fliegen?",
+        "Drohne und Fernsteuerung", "Starten und Steuern",
+        "GPS und Rückkehr", "Akku und Pflege", "Notfälle"
+    ];
+    if (!Number.isInteger(nummer) || nummer < 0 || nummer >= kapitelNamen.length) return;
+    if (!window.confirm("Kapitel '" + kapitelNamen[nummer] + "' wirklich zurücksetzen?")) return;
+    if (!state.passed || typeof state.passed !== "object") state.passed = {};
+    delete state.passed[nummer];
+    save();
+    overview();
+}
 </script>
 </body></html>
