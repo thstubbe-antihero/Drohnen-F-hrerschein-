@@ -10,4 +10,47 @@ const danger=[['Der Wind wird stärker und die Bäume biegen sich.','Nicht weite
 function hazards(){hazardIndex=0;hazardScore=0;showHazard()}
 function showHazard(){if(hazardIndex>=danger.length){app.innerHTML='<div class="card"><h2>Gefahrencheck beendet</h2><p>'+hazardScore+' von '+danger.length+' Situationen richtig eingeschätzt.</p><button onclick="hazards()">Erneut üben</button><button onclick="overview()">Zur Theorieprüfung</button></div>';return}let d=danger[hazardIndex],opts=[d[1],d[2],d[3]],rot=hazardIndex%3;opts=opts.slice(rot).concat(opts.slice(0,rot));app.innerHTML='<div class="card"><h2>Gefahrencheck · '+(hazardIndex+1)+'/5</h2><img class="trainingimg" src="'+pictures[2]+'" alt="Beispiele für Wind, Stromleitungen und Bäume als Fluggefahren"><h3>'+d[0]+'</h3>'+opts.map((x,i)=>'<button class="choice" onclick="answerHazardIndex('+i+')">'+x+'</button>').join('')+'<div id="hazardfeedback" aria-live="polite"></div></div>'}
 function answerHazardIndex(i){let d=danger[hazardIndex],opts=[d[1],d[2],d[3]],rot=hazardIndex%3;opts=opts.slice(rot).concat(opts.slice(0,rot));let ok=opts[i]===d[1];if(ok)hazardScore++;document.querySelectorAll('.choice').forEach(b=>b.disabled=true);document.getElementById('hazardfeedback').innerHTML='<p class="'+(ok?'good':'bad')+'">'+(ok?'Richtig! ':'Nicht ganz. ')+d[4]+' Richtige Entscheidung: '+d[1]+'</p><button onclick="hazardIndex++;showHazard()">Weiter</button>'}
-home();</script></body></html>
+home();</script>
+<script>
+const originalOverview = overview;
+
+overview = function() {
+    originalOverview();
+
+    const bereich = document.getElementById("app");
+
+    const box = document.createElement("div");
+    box.className = "card";
+
+    const titel = document.createElement("h2");
+    titel.textContent = "Prüfungen zurücksetzen";
+    box.appendChild(titel);
+
+    const kapitel = [
+        "Sicherheit",
+        "Wetter und Umgebung",
+        "Wo darf ich fliegen?",
+        "Drohne und Fernsteuerung",
+        "Starten und Steuern",
+        "GPS und Rückkehr",
+        "Akku und Pflege",
+        "Notfälle"
+    ];
+
+    kapitel.forEach((name, index) => {
+        const button = document.createElement("button");
+
+        button.textContent = "Reset: " + name;
+        button.className = "secondary";
+
+        button.onclick = function() {
+            resetKapitel(index);
+        };
+
+        box.appendChild(button);
+    });
+
+    bereich.appendChild(box);
+};
+</script>
+</body></html>
